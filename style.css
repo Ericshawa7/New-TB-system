@@ -1,0 +1,413 @@
+/* CSS Custom Properties (Variables) - MENSCH Theme */
+:root {
+    --primary-color: #024E4E;    /* Deep teal from logo */
+    --primary-dark: #013535;     /* Darker teal for hover states */
+    --accent-color: #FF5C38;     /* Coral orange from logo */
+    --accent-secondary: #FFC045;  /* Yellow from logo */
+    --sidebar-bg: #F5F7F7;       /* Light teal tinted background */
+    --main-bg: #ffffff;
+    --text-primary: #024E4E;     /* Using teal for primary text */
+    --text-secondary: #666666;
+    --border-color: #E0E5E5;     /* Teal tinted borders */
+    --error-color: #FF5C38;      /* Using accent for errors */
+    --success-color: #024E4E;    /* Using primary for success */
+    --hover-bg: rgba(2, 78, 78, 0.1); /* Teal with opacity for hover states */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: var(--sidebar-bg);
+    color: var(--text-primary);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-first base styles */
+@media (min-width: 768px) {
+    body {
+        margin: 20px;
+    }
+}
+
+/* Date input styling */
+input[type="date"] {
+    position: relative;
+}
+
+input[type="date"]::before {
+    content: attr(data-date);
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    pointer-events: none;
+}
+
+input[type="date"]:focus::before {
+    display: none;
+}
+
+input[type="date"]:valid::before {
+    content: attr(data-date);
+}
+
+.form-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    border: none;
+    padding: 15px;
+    background-color: var(--main-bg);
+    box-shadow: none;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    .form-container {
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(2, 78, 78, 0.1);
+        border-radius: 8px;
+        margin: 20px auto;
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+.header h1 { margin: 0; color: var(--primary-color); }
+.header h2 { margin: 5px 0; color: var(--text-secondary); font-weight: normal; }
+
+.section {
+    margin-bottom: 20px;
+    border: none;
+    padding: 10px;
+    border-radius: 0;
+    background-color: var(--main-bg);
+    box-shadow: none;
+}
+
+.section-title {
+    background-color: var(--primary-color);
+    color: var(--main-bg);
+    padding: 12px 15px;
+    margin: -10px -10px 15px -10px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 0;
+    font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+    .section {
+        margin-bottom: 25px;
+        border: 1px solid var(--border-color);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(2, 78, 78, 0.05);
+    }
+
+    .section-title {
+        margin: -15px -15px 15px -15px;
+        border-radius: 8px 8px 0 0;
+        font-size: 1.1rem;
+    }
+}
+
+/* Form Layout Grids */
+.form-grid-1-col, .form-grid-2-col, .form-grid-3-col {
+    display: grid;
+    gap: 1rem;
+}
+.form-grid-2-col { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.form-grid-3-col { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.registration-group {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.registration-group input { flex: 1; }
+.registration-group .reg-date-input { flex: 2; }
+.inline-fields {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+.inline-fields input { flex: 1; }
+
+input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+    background-color: var(--main-bg);
+    font-size: 16px; /* Prevents iOS zoom */
+    -webkit-appearance: none; /* Removes iOS default styling */
+    appearance: none;
+}
+
+select {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23024E4E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 32px;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px var(--hover-bg);
+}
+
+@media (min-width: 768px) {
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+        padding: 8px;
+        font-size: 14px;
+    }
+}
+
+/* Checkbox and Radio Groups */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 5px 0;
+}
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Data Tables (for Lab Results, etc.) */
+.table-responsive-wrapper {
+    overflow-x: auto;
+}
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+.data-table th, .data-table td {
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    text-align: left;
+}
+.data-table th {
+    background-color: var(--primary-color);
+    color: var(--main-bg);
+}
+.data-table input {
+    border: none;
+    background: transparent;
+    padding: 2px;
+    color: var(--text-primary);
+}
+.data-table input:focus {
+    background-color: var(--hover-bg);
+}
+
+/* Action Buttons */
+.actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--main-bg);
+    padding: 10px;
+    box-shadow: 0 -2px 10px rgba(2, 78, 78, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    z-index: 100;
+}
+
+.actions button {
+    flex: 1;
+    min-width: 120px;
+    background-color: var(--primary-color);
+    color: var(--main-bg);
+    border: none;
+    padding: 14px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: none;
+    touch-action: manipulation;
+}
+
+.actions button:active {
+    background-color: var(--primary-dark);
+    transform: scale(0.98);
+}
+
+/* Add padding to prevent content from being hidden behind fixed buttons */
+.form-container {
+    padding-bottom: 80px;
+}
+
+@media (min-width: 768px) {
+    .actions {
+        position: static;
+        margin-top: 30px;
+        padding: 0;
+        box-shadow: none;
+        gap: 10px;
+    }
+
+    .actions button {
+        flex: 0 1 auto;
+        padding: 12px 22px;
+        box-shadow: 0 2px 4px rgba(2, 78, 78, 0.2);
+        border-radius: 4px;
+    }
+
+    .actions button:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(2, 78, 78, 0.2);
+    }
+
+    .actions button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(2, 78, 78, 0.2);
+    }
+
+    .form-container {
+        padding-bottom: 20px;
+    }
+}
+
+/* Validation and Accessibility */
+.required { color: var(--error-color); }
+.error { border-color: var(--error-color) !important; background-color: var(--background-error); }
+.valid { border-color: var(--success-color) !important; }
+.error-message { color: var(--error-color); font-size: 12px; margin-top: 4px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; top: -40px; left: 6px; background: #000; color: #fff; padding: 8px; text-decoration: none; z-index: 1000; }
+.skip-link:focus { top: 6px; }
+
+/* Responsive Design - Mobile First */
+@media screen and (max-width: 768px) {
+    /* Typography adjustments */
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    
+    /* Form grid adjustments */
+    .form-grid-2-col,
+    .form-grid-3-col {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Table adjustments */
+    .data-table {
+        font-size: 14px;
+    }
+    
+    .data-table thead {
+        display: none;
+    }
+    
+    .data-table tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        background: var(--main-bg);
+    }
+    
+    .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        border-bottom: 1px solid var(--border-color);
+        text-align: right;
+    }
+    
+    .data-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        margin-right: 10px;
+        color: var(--text-primary);
+    }
+    
+    .data-table td:last-child {
+        border-bottom: none;
+    }
+
+    /* Form input adjustments */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+    }
+
+    /* Checkbox and radio adjustments */
+    .checkbox-group {
+        gap: 10px;
+    }
+
+    .checkbox-item {
+        width: 100%;
+        padding: 8px 0;
+    }
+
+    /* Notification adjustments */
+    .notification {
+        left: 10px;
+        right: 10px;
+        bottom: 70px; /* Above the fixed action buttons */
+        border-radius: 8px;
+        margin: 0;
+    }
+
+    /* Section adjustments */
+    .section + .section {
+        margin-top: 20px;
+    }
+
+    /* Remove hover effects on mobile */
+    .actions button:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+@media print {
+    body { margin: 0; box-shadow: none; border: none; }
+    .actions, .error-message, .skip-link { display: none; }
+    .form-container { box-shadow: none; border: none; }
+}
